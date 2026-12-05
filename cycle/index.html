@@ -11,7 +11,7 @@ html,body{height:100%;background:#000;overflow:hidden;color:var(--fg);font-famil
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #ov{pointer-events:none}
 .ui{transition:opacity .9s ease}
-body:not(.started) .ui{opacity:0;pointer-events:none}
+body:not(.started) .ui,body:not(.started) #cap,body:not(.started) #why{opacity:0!important;pointer-events:none}
 body.noui .ui,body.noui #why,body.noui #cap{opacity:0!important;pointer-events:none}
 body.idle .fade{opacity:0;pointer-events:none}
 body.idle{cursor:none}
@@ -29,23 +29,21 @@ body.idle{cursor:none}
 #ladder b{font-weight:400;opacity:.5}
 
 #cap{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:min(900px,86vw);text-align:center;opacity:0;transition:opacity .8s ease;pointer-events:none}
-#capText{font-size:21px;font-weight:300;line-height:1.45;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.6)}
+#capText{color:#fff;font-size:22px;font-weight:300;line-height:1.45;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.6)}
 .tier{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:3px 10px 3px 8px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:rgba(233,237,245,.7);margin:0 4px 10px}
 .tier i{width:7px;height:7px;border-radius:50%;display:inline-block}
 
-#why{position:fixed;left:44px;top:50%;transform:translateY(-50%);width:min(390px,34vw);padding:22px 24px 20px;border-radius:16px;background:rgba(6,8,16,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 60px rgba(0,0,0,.4);opacity:0;pointer-events:none}
-#why .q{font-size:10.5px;letter-spacing:.36em;color:var(--gold)}
-#whyTitle{font-size:23px;font-weight:400;margin:8px 0 12px;line-height:1.2}
-#whyTiers{margin-left:-4px}
-#whyText{font-size:15px;line-height:1.6;color:rgba(233,237,245,.88)}
-#morph{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+#why{position:fixed;left:48px;top:50%;transform:translateY(-50%);width:min(420px,34vw);opacity:0;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.7)}
+#whyTitle{font-size:28px;font-weight:300;margin:0 0 12px;line-height:1.2}
+#whyText{font-size:17px;font-weight:300;line-height:1.6;color:#fff}
+#morph{margin-top:16px;font-size:13px;letter-spacing:.14em;color:#fff;text-transform:uppercase}
 
-#clock{position:fixed;right:60px;top:50%;transform:translateY(-50%);width:250px;padding:18px 20px;border-radius:14px;background:rgba(6,8,16,.45);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.09);opacity:0;pointer-events:none;font-variant-numeric:tabular-nums}
+#clock{position:fixed;right:60px;top:50%;transform:translateY(-50%);width:250px;opacity:0;pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.95)}
 #clock .row{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0}
-#clock .lab{font-size:10.5px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+#clock .lab{font-size:11px;letter-spacing:.2em;color:#fff;text-transform:uppercase}
 #clock .v{font-size:22px;font-weight:300}
-#clkFall{color:#ff9a6a}
-#clkRate{font-size:12px;color:var(--dim);margin-top:8px}
+#clkFall{color:#fff}
+#clkRate{font-size:12px;color:#fff;margin-top:8px}
 #ladderBig{position:fixed;right:70px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column-reverse;gap:10px;opacity:0;pointer-events:none;text-align:right}
 #ladderBig .rung{font-size:34px;font-weight:200;color:rgba(233,237,245,.12);transition:color .7s,text-shadow .7s,transform .7s;letter-spacing:.02em}
 #ladderBig .rung.lit{color:rgba(225,205,255,.95);text-shadow:0 0 24px rgba(180,140,255,.7);transform:translateX(-6px)}
@@ -74,7 +72,7 @@ body.started #start{opacity:0;pointer-events:none}
 #begin:disabled{opacity:.5;cursor:default}
 #start label{margin-top:18px;font-size:12.5px;color:var(--dim);letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;gap:8px}
 #start .keys{margin-top:30px;font-size:11.5px;color:rgba(233,237,245,.38);letter-spacing:.08em;line-height:1.9}
-#start kbd{font-family:inherit;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:1px 6px;margin:0 2px}
+#start kbd{font-family:inherit;color:rgba(233,237,245,.7);margin:0 2px}
 #status{margin-top:16px;font-size:12px;color:var(--dim);white-space:pre-wrap;max-width:80vw}
 #status.err{color:#ff8a7a;text-align:left;font-family:Consolas,monospace;font-size:11px;max-height:40vh;overflow:auto}
 
@@ -96,8 +94,8 @@ body.started #start{opacity:0;pointer-events:none}
 <canvas id="ov"></canvas>
 
 <div id="era" class="ui fade"><div id="eraIdx"></div><div id="eraName"></div><div id="eraTime"></div><div id="ladder" title="The lens's squaring ladder, lighting up across the cycle"></div></div>
-<div id="cap" class="ui"><div id="capTier"></div><div id="capText"></div></div>
-<div id="why"><div class="q">WHY?</div><div id="whyTitle"></div><div id="whyTiers"></div><div id="whyText"></div><div id="morph"></div></div>
+<div id="cap" class="ui"><div id="capText"></div></div>
+<div id="why"><div id="whyTitle"></div><div id="whyText"></div><div id="morph"></div></div>
 <div id="clock"><div class="row"><span class="lab">Your clock</span><span class="v" id="clkYou">00:00.00</span></div><div class="row"><span class="lab">Falling clock</span><span class="v" id="clkFall">00:00.00</span></div><div id="clkRate"></div></div>
 <div id="ladderBig"></div>
 <div id="ctrl" class="ui fade"><button id="bPlay" title="Play / pause (Space)">▶</button><button id="bMusic" title="Music (M)">♪</button><button id="bInfo" title="How to read this (I)">i</button><button id="bFull" title="Fullscreen (F)">⤢</button></div>
@@ -106,9 +104,7 @@ body.started #start{opacity:0;pointer-events:none}
 
 <div id="start">
   <h1>THE CYCLE</h1>
-  <div class="sub">From the source, out to everything, and back again.<br>A timeline of the universe, told through the Looking Glass.</div>
   <button id="begin" disabled>Loading</button>
-  <label><input type="checkbox" id="startMusic" checked> ambient music</label>
   <div id="status"></div>
   <div class="keys"><kbd>Space</kbd> pause &nbsp; <kbd>←</kbd><kbd>→</kbd> eras &nbsp; drag the timeline to travel &nbsp; <kbd>M</kbd> music &nbsp; <kbd>F</kbd> fullscreen &nbsp; <kbd>H</kbd> hide text &nbsp; <kbd>I</kbd> how to read this</div>
 </div>
@@ -1086,11 +1082,11 @@ const ERAS = [
     chord: [43, 50, 58, 62], noise: .09, exp: .9, bloom: 1,
     captions: [
       [1, 'est', 'The Big Bang. Everything we can see today bursts out of a region smaller than an atom.'],
-      [7.5, 'unc', 'Inflation: in a sliver of a second, space stretches by a factor of at least 10²⁶.'],
+      [7.5, 'unc', 'Inflation, the leading theory: in a sliver of a second, space stretches by a factor of at least 10²⁶.'],
       [31, 'est', 'Space keeps expanding. It is still expanding today.'],
     ],
     whys: [{ at: 14.5, dur: 15, id: 1, title: 'Quantum jitter became galaxies', tiers: ['unc'],
-      text: 'Tiny quantum flickers in the first instant were stretched to cosmic size and became the seeds of every galaxy. The ripples we measure in the oldest light match this prediction. The smallest thing made the biggest thing.' }] },
+      text: 'If inflation is right, tiny quantum flickers in the first instant were stretched to cosmic size and became the seeds of every galaxy. The ripples we measure in the oldest light match this prediction. The smallest thing made the biggest thing.' }] },
   { name: 'The Higgs Field Settles', scene: 'higgs', dur: 24, k: () => [0, 24 * .55, 0, 0], L: [-12.5, -10.5],
     chord: [45, 52, 57, 64], noise: .02, exp: 1, bloom: .8,
     captions: [
@@ -1189,7 +1185,7 @@ const ERAS = [
     chord: [33, 40, 46, 52], noise: .04, exp: 1, bloom: 1.1,
     captions: [
       [1, 'fc', 'Nothing shines. Only black holes remain, in total dark.'],
-      [9.5, 'unc', 'Each slowly leaks Hawking radiation. Over 10⁶⁷ to 10¹⁰⁰ years, they shrink.'],
+      [9.5, 'unc', 'Theory says each slowly leaks Hawking radiation. Over 10⁶⁷ to 10¹⁰⁰ years, they shrink.'],
       [23.5, 'unc', 'The last ones vanish in a final flash.'],
     ], whys: [] },
   { name: 'The Return', scene: 'torus', dur: 44, k: () => [1, 0, 0, 0],
@@ -1390,8 +1386,8 @@ function render(T) {
 
 // ------------------------------------------------------------------ UI
 const elIdx = $('#eraIdx'), elName = $('#eraName'), elTime = $('#eraTime');
-const elCap = $('#cap'), elCapTier = $('#capTier'), elCapText = $('#capText');
-const elWhy = $('#why'), elWhyTitle = $('#whyTitle'), elWhyText = $('#whyText'), elWhyTiers = $('#whyTiers'), elMorph = $('#morph');
+const elCap = $('#cap'), elCapText = $('#capText');
+const elWhy = $('#why'), elWhyTitle = $('#whyTitle'), elWhyText = $('#whyText'), elMorph = $('#morph');
 const elFill = $('#fill'), elHead = $('#head'), elBar = $('#bar'), elTip = $('#tip');
 const elClock = $('#clock'), elLadder = $('#ladder'), elLadderBig = $('#ladderBig');
 const tierHTML = k => `<span class="tier"><i style="background:${TIERS[k][1]};box-shadow:0 0 8px ${TIERS[k][1]}"></i>${TIERS[k][0]}</span>`;
@@ -1420,7 +1416,7 @@ function setCaption(c) {
   clearTimeout(capTimer);
   capTimer = setTimeout(() => {
     if (lastCap !== c) return;
-    if (c) { elCapTier.innerHTML = tierHTML(c[1]); elCapText.textContent = c[2]; elCap.style.opacity = 1; }
+    if (c) { elCapText.textContent = c[2]; elCap.style.opacity = 1; }
   }, c ? 420 : 0);
 }
 function updateUI(st) {
@@ -1439,7 +1435,6 @@ function updateUI(st) {
     if (lastWhy !== why.w) {
       lastWhy = why.w;
       elWhyTitle.textContent = why.w.title; elWhyText.textContent = why.w.text;
-      elWhyTiers.innerHTML = why.w.tiers.map(tierHTML).join('');
     }
     elWhy.style.opacity = why.env; elWhy.style.transform = `translateY(calc(-50% + ${(1 - why.env) * 14}px))`;
     elMorph.textContent = why.w.morph ? why.w.morph(why.t) : '';
@@ -1494,11 +1489,10 @@ function drawOrbits(env, dt) {
   orbit.b.forEach((o, i) => {
     stepBody(o, Math.min(dt, .05) * 2.4);
     const cx = x0 + pw / 2, cy = y0 + i * ph * 1.08 + ph / 2, s = ph * .3;
-    ctx2.fillStyle = 'rgba(6,8,16,.45)'; ctx2.strokeStyle = i === 1 ? 'rgba(255,213,138,.35)' : 'rgba(255,255,255,.08)'; ctx2.lineWidth = DPR;
-    roundRect(x0, cy - ph / 2, pw, ph, 12 * DPR); ctx2.fill(); ctx2.stroke();
-    ctx2.font = `${11 * DPR}px Inter,Segoe UI,sans-serif`; ctx2.fillStyle = i === 1 ? '#ffd58a' : 'rgba(233,237,245,.75)';
+    ctx2.shadowColor = 'rgba(0,0,0,.9)'; ctx2.shadowBlur = 8 * DPR;
+    ctx2.font = `${11 * DPR}px Inter,Segoe UI,sans-serif`; ctx2.fillStyle = '#fff';
     ctx2.fillText(labels[i][0].toUpperCase(), x0 + 14 * DPR, cy - ph / 2 + 22 * DPR);
-    ctx2.fillStyle = 'rgba(233,237,245,.5)'; ctx2.fillText(labels[i][1], x0 + 14 * DPR, cy + ph / 2 - 14 * DPR);
+    ctx2.fillStyle = '#fff'; ctx2.fillText(labels[i][1], x0 + 14 * DPR, cy + ph / 2 - 14 * DPR);
     const g = ctx2.createRadialGradient(cx, cy, 0, cx, cy, 16 * DPR); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(.3, 'rgba(255,190,90,.6)'); g.addColorStop(1, 'rgba(255,150,50,0)');
     ctx2.fillStyle = g; ctx2.beginPath(); ctx2.arc(cx, cy, 16 * DPR, 0, 7); ctx2.fill();
     const tr = o.trail;
@@ -1607,7 +1601,7 @@ function begin() {
   if (started || !ready) return;
   started = true; document.body.classList.add('started');
   seek(0); togglePlay(true); poke();
-  if ($('#startMusic').checked) music.toggle(true);
+  music.toggle(true);
 }
 $('#begin').onclick = begin;
 
